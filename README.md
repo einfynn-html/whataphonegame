@@ -13,7 +13,7 @@ Ein Browser-Spiel: Gründe 2005 eine Handyfirma, designe Handys und ein eigenes 
 
 ## Mit Freunden spielen
 
-- Auf „Mit Freunden spielen“ tippen, „Match eröffnen“ und den Link oder den Code verschicken. Niemand braucht ein Konto.
+- Auf „Mit Freunden spielen“ tippen, „Lobby eröffnen“ (jeder mit eigenem Spielstand) oder „Match eröffnen“ (alle neu ab 2005) und den Link oder den Code verschicken. Niemand braucht ein Konto.
 - Die Browser verbinden sich direkt miteinander (WebRTC). Dabei können Mitspieler technisch deine IP-Adresse sehen, spiel also nur mit Leuten, die du kennst.
 - Zum Finden über den Code wird der kostenlose öffentliche Server von [PeerJS](https://peerjs.com) benutzt. Ist er nicht erreichbar, klappt das Verbinden nicht. In manchen Schul- und Firmennetzen ist so eine Verbindung gesperrt.
 - Eigener Server: in `net.js` bei `PEER_OPT` Adresse und Port eintragen.
