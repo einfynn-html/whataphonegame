@@ -1,0 +1,87 @@
+/* Dein Firmenhandy: bestellen, E-Mails lesen und beantworten. Dazu das Tutorial. */
+
+/* ---------- Firmenhandy ---------- */
+let ms_='home',mid=0;
+const AIC={mail:[_L[1529],'#2f6bff','M3 5h18v14H3zM3 6l9 7 9-7'],order:[_L[1530],'#1fa35c','M3 4h3l3 11h10l2-8H7M9 20h1M17 20h1'],shop:[_L[1531],'#7a3fd0','M7 2h10v20H7zM11 18h2']};
+const unread=()=>S.mails.filter(m=>!m.rd).length,mcost=p=>p.me?0:p.price;
+/* Kandidaten: eigene Modelle umsonst, alles andere kostet den Ladenpreis */
+const mlist=()=>[...S.phones.slice(-6).reverse().map(p=>({...p,co:S.name,me:1})),...friends().flatMap(f=>f.l),...[0,1,2,3].flatMap(i=>rivPhones(i))].filter(p=>p.id!==S.mine?.id);
+const mineNeed=()=>("<p><b class=\"bad\">"+_L[1532]+"</b> "+_L[1533]+"</p><div><button class=\"b\" data-a=\"mob\" data-v=\"shop\">"+_L[602]+"</button></div>");
+const mback=`<button class="mbk" data-a="mgo" data-v="home" aria-label="${_L[1534]}"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>`;
+function mbody(){if(ms_==='shop'||!S.mine){const l=mlist();return`<div class="mh">${S.mine?mback:''}<b>${S.mine?_L[1531]:_L[1535]}</b></div><div class="ml">${l.map(p=>`<div class="mp">${mini(p)}<span><b>${esc(p.name)}</b><small>${esc(p.co)}</small></span><button class="b" data-a="mbuy" data-v="${esc(p.id)}" ${S.cash<mcost(p)?'disabled':''}>${p.me?_L[1536]:nf(p.price)+' €'}</button></div>`).join('')}</div>`}
+ if(ms_==='mail')return`<div class="mh">${mback}<b>${_L[1529]}</b></div><div class="ml">${S.mails.map(m=>`<button class="mm ${m.rd?'':'nw'}" data-a="mopn" data-v="${m.id}"><b>${esc(m.f)}</b><span>${esc(m.s)}</span><small>${dat(m.w)}${m.re===undefined&&m.o.length?m.x<S.w?(" "+_L[1537]):(" "+_L[1538]):''}</small></button>`).join('')||("<p>"+_L[1539]+"</p>")}</div>`;
+ if(ms_==='read'){const m=S.mails.find(q=>q.id===mid);if(!m){ms_='mail';return mbody()}return`<div class="mh"><button class="mbk" data-a="mgo" data-v="mail" aria-label="${_L[1542]}"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button><b>${esc(m.f)}</b></div><div class="ml mr"><h3>${esc(m.s)}</h3><small>${dat(m.w)}</small><p>${esc(m.t)}</p>${m.re!==undefined?`<div class="mq"><small>${_L[1540]}</small><b>${esc(m.re)}</b></div><p>${esc(m.ro)}</p>`:m.x<S.w&&m.o.length?("<p class=\"bad\">"+_L[1541]+"</p>"):m.o.map((o,i)=>`<button class="${i?'g':'b'}" data-a="mans" data-v="${i}">${esc(o)}</button>`).join('')}</div>`}
+ if(ms_==='order'){const A=act();return`<div class="mh">${mback}<b>${_L[1530]}</b></div><div class="ml">${A.map(p=>{const inc=p.inc.reduce((a,o)=>a+o.n,0),n=Math.min(UP.fab.v[S.up.fab],Math.max(500,Math.round(p.dem*10)));return`<div class="mo"><div class="row sp"><b>${esc(p.name)}</b><small>${_L[786]} ${big(p.stock)}${inc?' + '+big(inc):''}</small></div><div class="row">${[.25,1,2].map(k=>Math.max(50,Math.round(n*k/50)*50)).filter((v,i,a)=>v<=UP.fab.v[S.up.fab]&&a.indexOf(v)===i).map(v=>`<button class="g" data-a="mord" data-v="${p.id}:${v}" ${S.cash<v*unit(p.d)?'disabled':''}>${nf(v)}<small>${eur(v*unit(p.d))}</small></button>`).join('')}</div><label class="tog"><input type="checkbox" data-i="auto" data-v="${p.id}" ${p.auto?'checked':''}>${_L[647]}</label></div>`}).join('')||("<p>"+_L[1543]+"</p>")}</div>`}
+ const n=unread();return`<div class="mc"><b>${$('clock').textContent}</b><small>${dat(now_())}</small></div><div class="mi">${Object.entries(AIC).map(([k,a])=>`<button data-a="mgo" data-v="${k}"><i style="background:${a[1]}"><svg viewBox="0 0 24 24"><path d="${a[2]}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${k==='mail'&&n?`<u>${n}</u>`:''}</i>${a[0]}</button>`).join('')}</div><p class="mn">${esc(S.mine.name)}<br>${S.mine.me?_L[1544]:(_L[1259]+" ")+esc(S.mine.co)+_L[1545]}</p>`}
+function dMob(){const d=S.mine?.d,mono=d&&d.display<1;open_(`<div class="mob ${mono?'mono':''}" style="--mc:${d?d.col:'#2b2d33'};--mr:${d?clamp(d.r,10,40):24}px"><div class="mt"><span>${$('clock').textContent}</span><span>${esc(d?S.mine.co:_L[1546])}</span></div>${mbody()}</div><button class="g" data-a="shut">${S.mine?_L[1547]:_L[667]}</button>`,'mob')}
+Object.assign(A,{mob:v=>{ms_=v||'home';dMob();return 1},mgo:v=>{ms_=v;dMob();$('dlg').scrollTop=0;return 1},
+ mbuy:v=>{const p=mlist().find(q=>String(q.id)===v);if(!p||S.cash<mcost(p))return 1;const first=!S.mine;S.cash-=mcost(p);S.mine={id:p.id,name:p.name,co:p.co,me:p.me?1:0,d:JSON.parse(JSON.stringify(p.d))};toast(p.name+(" "+_L[1548]));if(first)mwelc();ms_='home';head();dMob();save();return 1},
+ mopn:v=>{mid=+v;const m=S.mails.find(q=>q.id===mid);if(m)m.rd=1;ms_='read';head();dMob();return 1},
+ mans:v=>{const m=S.mails.find(q=>q.id===mid);if(!m||m.re!==undefined||m.x<S.w)return 1;const o=m.e<0?MW[2+ +v]:EV[m.e](m.k)[2+ +v];if(!o)return 1;m.re=m.o[v];m.ro=o[1]();news(m.ro);head();dMob();save();return 1},
+ mord:v=>{const[i,n]=v.split(':').map(Number),p=ph(i),k=order(p,n);S.ord=(S.ord||0)+(k?1:0);toast(k?nf(k)+(" "+_L[1549]):_L[968]);head();dMob();save();return 1},
+ more:()=>{ms_='order';dMob();return 1}});
+
+/* ---------- E-Mails ---------- */
+const MW=[_L[1550],_L[1551],[_L[1552],()=>{S.cash+=2000;return _L[1553]}],[_L[1554],()=>{S.cash+=2000;S.brand=clamp(S.brand+1,1,100);return _L[1555]}]];
+const addMail=(f,s,t,o,e,k,wk=6)=>{S.mails.unshift({id:S.mid=(S.mid||0)+1,f,s,t,o,e,k,w:now_(),x:S.w+wk});S.mails.length=Math.min(S.mails.length,30);head()};
+function mwelc(){addMail(_L[1556],MW[0],MW[1],[MW[2][0],MW[3][0]],-1,0,9999)}
+/* Absender zu den Ereignissen in EV, gleiche Reihenfolge */
+const EF=[_L[1557],_L[1558],_L[1559],_L[1560],_L[1561],_L[1562],_L[1563]];
+const top1=()=>[...act()].sort((a,b)=>b.last-a.last)[0];
+const EX=[[_L[1564],()=>{const p=top1(),n=Math.round(Math.max(40,p.dem*1.5)/10)*10,pr=Math.round(p.price*.88);return[(_L[1565]+" ")+nf(n)+' × '+p.name,(_L[1566]+" ")+nf(n)+(" "+_L[1567]+" ")+nf(pr)+(" "+_L[1568]),[_L[1569],()=>{const q=top1();if(!q)return _L[1570];const k=Math.min(q.stock,n);q.stock-=k;q.sold+=k;S.units+=k;q.rev+=k*pr;q.mx[2][0]+=k;S.cash+=k*pr;S.rev+=k*pr;return k?nf(k)+(" "+_L[1571]+" ")+eur(k*pr)+(" "+_L[432]):_L[1572]}],[_L[888],()=>_L[1573]]]},()=>act().length>0],
+ [_L[1574],()=>[_L[1575],_L[1576],[_L[1577],()=>{S.brand=clamp(S.brand+2,1,100);return _L[1578]}],[_L[1579],()=>{const g=Math.random()<.5;S.brand=clamp(S.brand+(g?5:-3),1,100);return g?_L[1580]:_L[1581]}]],()=>1],
+ [_L[1582],()=>{const p=top1();return[(_L[1583]+" ")+p.name+(" "+_L[1584]),_L[1585],[_L[1586],()=>{S.cash-=p.price;S.brand=clamp(S.brand+2,1,100);return _L[1587]}],[_L[1588],()=>{S.brand=clamp(S.brand+(Math.random()<.6?1:-1),1,100);return _L[1589]}]]},()=>act().length>0],
+ [_L[1590],()=>[_L[1591],_L[1592],[_L[476],()=>_L[1593]],[_L[1594],()=>{const k=Math.min(Math.max(0,S.cash)*.02,5e5);S.cash-=k;return (_L[1595]+" ")+eur(k)+(" "+_L[1596])}]],()=>1],
+ [_L[1597],()=>{const n=Math.floor(S.rp*.3),g=Math.round(n*ppay()*1.6);return[_L[1598],(_L[914]+" ")+nf(n)+(" "+_L[1599]+" ")+eur(g)+_L[1600],[_L[940],()=>{const k=Math.min(n,S.rp);S.rp-=k;S.cash+=g*(n?k/n:0);return _L[1601]}],[_L[1602],()=>_L[1603]]]},()=>S.rp>20],
+ [_L[1604],()=>{const r=Math.random()*3|0,n=pick(NAMES);return[n+(" "+_L[1605]),(_L[1606]+" ")+[_L[357],_L[359],_L[361]][r]+(" "+_L[1607]),[_L[1608],()=>{S.cand.unshift({id:++S.pid,n,r,k:5});return n+(" "+_L[1609])}],[_L[1610],()=>n+(" "+_L[1611])]]},()=>1],
+ [()=>RIV[S.w%4].n,()=>{const i=S.w%4,r=rivPhones(i)[0];return[_L[1612],(_L[1613]+" ")+r.name+(" "+_L[1614]),[_L[1615],()=>{act().forEach(p=>p.hype=Math.min(.7,p.hype+.06));return _L[1616]}],[_L[1617],()=>{S.brand=clamp(S.brand+1,1,100);return _L[1618]}]]},()=>S.ms>.01]];
+/* Werte einer Mail liegen in k, damit Antworten auch nach dem Laden stimmen */
+const EVN=EV.length;EX.forEach(x=>EV.push(k=>{const m=k&&k.sd!==undefined?k.sd:0;return evSeed(m,x[1])}));
+function evSeed(sd,f){const o=Math.random;let z=sd||1;Math.random=()=>(z=z*16807%2147483647)/2147483647;let r;try{r=f()}finally{Math.random=o}return r}
+function mailEv(){let i,n=0;do i=Math.random()*EV.length|0;while(n++<60&&(i===5&&!S.res.length||i<EVN&&!act().length||i>=EVN&&!EX[i-EVN][2]()||i===S.lastev));S.lastev=i;const k=i<EVN?scale():{sd:1+Math.random()*2e9|0},e=EV[i](k),f=i<EVN?EF[i]:EX[i-EVN][0];
+ addMail(typeof f==='function'?f():f,e[0],e[1],e.slice(2).map(o=>o[0]),i,k);toast((_L[1619]+" ")+e[0])}
+function event(){S.ev=5+Math.random()*8|0;if(!S.mine)return;mailEv()}
+/* Ein eigenes Modell in der Tasche ist Werbung */
+function mobWeek(){if(S.mine?.me&&S.brand<60)S.brand=clamp(S.brand+.12,1,100);if(S.mine&&pst(S.mine.d)>1&&!S.mine.om){S.mine.om=1;toast((_L[1620]+" ")+S.mine.name+(" "+_L[1518]))}}
+
+/* ---------- Tutorial ---------- */
+/* Jeder Schritt: Titel, Text, Ziel auf dem Bildschirm, fertig wenn. Nur das Ziel lässt sich antippen. */
+const Q1=q=>{const e=typeof q==='string'?document.querySelector(q):q;return e&&e.getClientRects().length?e:null},inD=q=>$('dlg').open?Q1('#dlg '+q):null;
+const goTab=t=>Q1(`#tabs [data-v=${t}]`),at=t=>tab===t&&pop;
+let tsn='';
+const TUT=[
+ {t:_L[1621],x:()=>_L[1622],b:_L[1623]},
+ {t:_L[1624],x:()=>_L[1625],s:()=>Q1('#labels [data-l=team]')||goTab('team'),d:()=>at('team')},
+ {t:_L[579],x:()=>(_L[1626]+" ")+Math.min(3,seats())+(" "+_L[1627]),s:()=>at('team')?Q1('#teamc .plan'):goTab('team'),d:()=>seats()>=3,p:()=>{tools.team='desk';sel=''}},
+ {t:_L[593],x:()=>{const r=[1,0,2].find(r=>!S.team.some(p=>p.r===r));return[_L[1628],_L[1629],_L[1630]][r]||''},s:()=>{if(!at('team'))return goTab('team');const r=[1,0,2].find(r=>!S.team.some(p=>p.r===r)),c=S.cand.find(p=>p.r===r);return c&&Q1(`#teamc [data-a=hire][data-v="${c.id}"]`)},d:()=>[0,1,2].every(r=>S.team.some(p=>p.r===r)),p:()=>{for(const r of[0,1,2])if(!S.team.some(p=>p.r===r)&&!S.cand.some(p=>p.r===r))S.cand.push({id:++S.pid,n:pick(NAMES),r,k:2})}},
+ {t:_L[1631],x:()=>_L[1632],s:()=>inD('.ml')||(dk==='mob'?null:Q1('#mob')),d:()=>!!S.mine},
+ {t:_L[1633],x:()=>ms_==='read'&&dk==='mob'?_L[1634]:_L[1635],s:()=>dk!=='mob'?Q1('#mob'):ms_==='read'?inD('.ml'):ms_==='mail'?inD('.mm'):ms_==='home'?inD('[data-v=mail]'):inD('.mbk'),d:()=>S.mails.every(m=>m.e!==-1||m.re!==undefined)},
+ {t:_L[922],x:()=>_L[1636],s:()=>inD('[data-a=shut]'),d:()=>!$('dlg').open},
+ {t:_L[1637],x:()=>_L[1638],s:()=>goTab('werk'),d:()=>at('werk')},
+ {t:_L[1639],x:()=>_L[1640],s:()=>at('werk')?Q1('#panel .pbox'):goTab('werk'),d:()=>tsn&&JSON.stringify(S.d)!==tsn,p:()=>{part='teile';ptc='back';tsn=JSON.stringify(S.d);draw();W3?.view('b')}},
+ {t:_L[51],x:()=>hasTone('ring',S.d.ring)?_L[1641]:part==='tone'?_L[1642]:_L[1643],s:()=>!at('werk')?goTab('werk'):part!=='tone'?Q1('#panel [data-a=part_][data-v=tone]'):[...document.querySelectorAll('#panel .opt')][hasTone('ring',S.d.ring)?1:0],d:()=>hasTone('ring',S.d.ring)&&hasTone('noti',S.d.noti)},
+ {t:_L[531],x:()=>dk==='dev'&&$('dlg').open?_L[1644]:_L[1645],s:()=>$('dlg').open?inD('#dc'):at('werk')?Q1('#go .b'):goTab('werk'),d:()=>!!S.proj||S.phones.length>0,f:1},
+ {t:_L[772],x:()=>!at('laden')?_L[1646]:!stn('kasse')?tools.laden!=='kasse'?_L[1647]:_L[1648]:tools.laden!=='regal'?_L[1649]:_L[1650],s:()=>{if(!at('laden'))return goTab('laden');const k=stn('kasse')?'regal':'kasse';return tools.laden!==k?Q1(`#ladenc [data-a=tool][data-v=${k}]`):Q1('#ladenc .plan')},d:()=>stn('kasse')>0&&slots().length>0},
+ {t:_L[1651],x:()=>at('lab_')?_L[1652]:_L[1653],s:()=>at('lab_')?Q1([...document.querySelectorAll('#labc .nd.next .b:not([disabled])')][0]):goTab('lab_'),d:()=>S.res.length>0||S.nres>0},
+ {t:_L[1654],x:()=>{const j=S.proj;return j&&j.left>0?(_L[1655]+" ")+Math.round((1-j.left/j.all)*100)+(" "+_L[1656]):_L[1657]},s:()=>Q1('#speed'),d:()=>!S.proj||S.proj.left<=0,run:1,p:()=>{if(tab!=='firma'){tab='firma';pop=false}S.speed=3;draw()}},
+ {t:_L[1658],x:()=>$('dlg').open?_L[1659]:_L[1660],s:()=>$('dlg').open?inD('#dc'):at('markt')?Q1('#markt_ [data-a=launch]'):goTab('markt'),d:()=>S.phones.length>0,f:1},
+ {t:_L[1661],x:()=>_L[1662],s:()=>inD('#dc'),d:()=>!$('dlg').open},
+ {t:_L[1663],x:()=>_L[1664],s:()=>dk!=='mob'||!$('dlg').open?Q1('#mob'):ms_==='order'?inD('.ml'):ms_==='home'?inD('[data-v=order]'):inD('.mbk'),d:()=>dk==='mob'&&$('dlg').open&&ms_==='order'},
+ {t:_L[1665],x:()=>_L[1666],b:_L[1667],e:()=>{S.cash+=10000;S.speed=1;shut()}}];
+const tutOn=()=>S.started&&S.tut>=0&&S.tut<TUT.length&&!S.mp;
+/* Zeit steht im Tutorial, außer wenn das Team entwickelt */
+const tutStop=()=>tutOn()&&!TUT[S.tut].run;
+let tst=-1,tgt=null,tkey='';
+function tutTick(){const T_=$('tut');if(!tutOn()){if(!T_.hidden){$('dlg').style.paddingTop='';T_.hidden=true;document.body.append(T_)}tst=-1;tgt=null;return}
+ let n=0;while(n++<30&&TUT[S.tut]&&TUT[S.tut].d?.()&&tst===S.tut){S.tut++;tst=-1;$('dlg').style.paddingTop='';save();if(!tutOn())return tutTick();const q=TUT[S.tut];if(q.p){q.p();tst=S.tut}else tst=S.tut}
+ const q=TUT[S.tut];if(tst!==S.tut){tst=S.tut;q.p?.()}
+ const host=$('dlg').open?$('dlg'):document.body;if(T_.parentNode!==host)host.append(T_);T_.hidden=false;tgt=q.s?.()||null;
+ const h=`<div id="tb"><small>${_L[1668]} ${S.tut+1} ${_L[563]} ${TUT.length}</small><b>${q.t}</b><p>${q.x()}</p>${q.b?`<button class="b" id="tnext">${q.b}</button>`:''}</div>`;if(h!==tkey||!$('tb')){tkey=h;$('tw').innerHTML=loc(h);tgt?.scrollIntoView?.({block:'nearest'})}
+ const H=$('th'),B=$('tb'),W=innerWidth,V=innerHeight;if(tgt&&!q.b){let r=tgt.getBoundingClientRect();const pb=tgt.closest('#pbody,#dlg');let t=r.top,b=r.bottom;if(pb){const c=pb.getBoundingClientRect();if(b<c.top+20||t>c.bottom-20){tgt.scrollIntoView({block:'center'});r=tgt.getBoundingClientRect();t=r.top;b=r.bottom}t=Math.max(t,c.top);b=Math.min(b,c.bottom)}
+  H.style.cssText=`left:${r.left-5}px;top:${t-5}px;width:${r.width+10}px;height:${Math.max(0,b-t)+10}px`;const bw=B.offsetWidth,bh=B.offsetHeight;let x=clamp(r.left+r.width/2-bw/2,8,W-bw-8),y=V-b>bh+24?b+16:t>bh+24?t-bh-16:0;if(!y){/* kein Platz darüber oder darunter */if(r.left>bw+24){y=clamp(t+20,8,V-bh-8);x=r.left-bw-16}else if(W-r.right>bw+24){y=clamp(t+20,8,V-bh-8);x=r.right+16}else y=8}const D=$('dlg'),full=D.open&&(y===8||y===V-bh-8)&&r.left<=bw+24;if(D.open){const pt=full?bh+16+'px':'';if(D.style.paddingTop!==pt)D.style.paddingTop=pt;if(full){y=D.getBoundingClientRect().top+8;x=(W-bw)/2}}B.style.cssText=`left:${x}px;top:${y}px`}
+ else{H.style.cssText=`left:${W/2}px;top:${V/2}px;width:0;height:0`;B.style.cssText=`left:${(W-B.offsetWidth)/2}px;top:${(V-B.offsetHeight)/2}px`}}
+const tutOk=e=>{const n=e.target;if(!(n instanceof Element))return false;if(n.closest('#tut'))return true;const q=TUT[S.tut];if(!tgt||q.b)return false;return tgt===n||tgt.contains(n)};
+for(const ev of['click','dblclick'])document.addEventListener(ev,e=>{if(!tutOn())return;if(e.target.closest?.('#tnext')){e.stopPropagation();const q=TUT[S.tut];q.e?.();S.tut++;save();tutTick();draw();return}if(!tutOk(e)){e.stopPropagation();e.preventDefault();const b=$('tb');b?.classList.remove('sk2');void b?.offsetWidth;b?.classList.add('sk2')}else setTimeout(tutTick,30)},true);
+document.addEventListener('keydown',e=>{if(!tutOn())return;if(e.key==='Escape'||e.code==='Space'&&e.target===document.body){e.preventDefault();e.stopPropagation()}},true);
+$('dlg').addEventListener('cancel',e=>{if(tutOn())e.preventDefault()},true);
+setInterval(tutTick,140);
