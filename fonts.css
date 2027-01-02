@@ -1,8 +1,18 @@
-@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:Figtree;font-weight:800;font-display:swap;src:url(fonts/figtree-latin-800-normal.woff2) format('woff2')}
-@font-face{font-family:Unbounded;font-weight:600;font-display:swap;src:url(fonts/unbounded-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:Unbounded;font-weight:800;font-display:swap;src:url(fonts/unbounded-latin-800-normal.woff2) format('woff2')}
-@font-face{font-family:Silkscreen;font-weight:400;font-display:swap;src:url(fonts/silkscreen-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:Pacifico;font-weight:400;font-display:swap;src:url(fonts/pacifico-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:Bungee;font-weight:400;font-display:swap;src:url(fonts/bungee-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:800;font-display:swap;src:url(fonts/figtree-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Unbounded';font-weight:600;font-display:swap;src:url(fonts/unbounded-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Unbounded';font-weight:800;font-display:swap;src:url(fonts/unbounded-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Silkscreen';font-weight:400;font-display:swap;src:url(fonts/silkscreen-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Pacifico';font-weight:400;font-display:swap;src:url(fonts/pacifico-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Bungee';font-weight:400;font-display:swap;src:url(fonts/bungee-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Orbitron';font-weight:400;font-display:swap;src:url(fonts/orbitron-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Righteous';font-weight:400;font-display:swap;src:url(fonts/righteous-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Lobster';font-weight:400;font-display:swap;src:url(fonts/lobster-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Press Start 2P';font-weight:400;font-display:swap;src:url(fonts/press-start-2p-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Monoton';font-weight:400;font-display:swap;src:url(fonts/monoton-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Permanent Marker';font-weight:400;font-display:swap;src:url(fonts/permanent-marker-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Abril Fatface';font-weight:400;font-display:swap;src:url(fonts/abril-fatface-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Audiowide';font-weight:400;font-display:swap;src:url(fonts/audiowide-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Special Elite';font-weight:400;font-display:swap;src:url(fonts/special-elite-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-weight:400;font-display:swap;src:url(fonts/cinzel-latin-400-normal.woff2) format('woff2')}
