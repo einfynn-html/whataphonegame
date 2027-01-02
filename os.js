@@ -41,7 +41,7 @@ function osWeek(){if(S.w===96){news(_L[1211]);toast(_L[1212])}if(osOn())osEach((
 const pdd=p=>(p.me&&S.phones.find(q=>q.id===p.id)||p).d,pup=p=>pdd(p).pu??S.pol.up,pse=p=>pdd(p).ps??S.pol.se;
 const vage=p=>Math.max(0,(S.w-p.w)/48),vlist=()=>S.phones.filter(p=>osUse(p.d)&&osOf(p.d)===S.os),vlistA=()=>S.phones.filter(p=>osUse(p.d)),vgen=v=>S.os.vs?.find(x=>x.v===v)?.g??osg(),vcan=p=>p.ov<osOf(p.d).v&&vage(p)<=pup(p),vsup=p=>vage(p)<=pse(p),vroll=p=>p.orw===undefined?1:clamp((now_()-p.orw)/4,0,1);
 /* So sah eine Version aus: wird beim nächsten Update festgehalten, damit alte Handys ihr altes System zeigen */
-const VST=['id','fy_','ln','ad','vs','lu','ly','u','e','om','gn','nx','eb','v','g','off'],vsnap=o=>{const b=OS0(S.name),r={};for(const k in o)if(!VST.includes(k)&&JSON.stringify(o[k])!==JSON.stringify(b[k]))r[k]=o[k];return JSON.parse(JSON.stringify(r))};
+const VST=['tb','id','fy_','ln','ad','vs','lu','ly','u','e','om','gn','nx','eb','v','g','off'],vsnap=o=>{const b=OS0(S.name),r={};for(const k in o)if(!VST.includes(k)&&JSON.stringify(o[k])!==JSON.stringify(b[k]))r[k]=o[k];return JSON.parse(JSON.stringify(r))};
 const vlook=(v,o=S.os)=>{const q=o.vs?.find(x=>x.v===v);if(!q?.o)return null;const r={...OS0(S.name),...q.o,v,g:q.g};for(const k of VST)if(k!=='v'&&k!=='g')r[k]=o[k];return r};
 /* Design eines eigenen Handys mit Hinweis auf seine alte Version */
 const vd=p=>p.d.os&&osOn()&&inOS(p.d,()=>p.ov<S.os.v&&S.os.vs?.some(x=>x.v===p.ov&&(x.o||x.g!==osg())))?{...p.d,vo:p.ov}:p.d;
